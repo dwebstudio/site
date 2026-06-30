@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DWeb Studio | Criação de Sites Profissionais</title>
+  <meta name="description" content="Criação de sites profissionais, rápidos e responsivos para pequenos negócios venderem mais pelo WhatsApp e aparecerem melhor online." />
+  <meta name="theme-color" content="#2563eb" />
+  <meta property="og:title" content="DWeb Studio | Sites profissionais para sua empresa" />
+  <meta property="og:description" content="Sites modernos, responsivos e com botão direto para WhatsApp. Tenha uma presença online profissional." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --blue:#2563eb;
+      --blue-2:#1d4ed8;
+      --cyan:#38bdf8;
+      --navy:#0f172a;
+      --dark:#111827;
+      --slate:#64748b;
+      --muted:#94a3b8;
+      --line:#e5e7eb;
+      --bg:#f8fafc;
+      --white:#ffffff;
+      --green:#16a34a;
+      --shadow:0 24px 80px rgba(15,23,42,.14);
+      --shadow-soft:0 18px 50px rgba(15,23,42,.09);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.15), transparent 34rem),
+        radial-gradient(circle at 90% 12%, rgba(56,189,248,.16), transparent 28rem),
+        linear-gradient(180deg,#f8fbff 0%,#fff 42%,#f8fafc 100%);
+      color:var(--navy);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 40px));margin-inline:auto}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 14px;border:1px solid rgba(37,99,235,.16);
+      border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);
+      color:#1e40af;font-weight:700;font-size:13px;box-shadow:0 10px 30px rgba(37,99,235,.08)
+    }
+    .pill .dot{width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 0 6px rgba(22,163,74,.12)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 22px;border-radius:16px;
+      font-weight:800;font-size:15px;transition:.25s ease;border:0;cursor:pointer;
+      white-space:nowrap
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:white;box-shadow:0 18px 45px rgba(37,99,235,.28)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 56px rgba(37,99,235,.36)}
+    .btn-ghost{background:white;color:var(--navy);border:1px solid var(--line);box-shadow:0 14px 35px rgba(15,23,42,.06)}
+    .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(37,99,235,.28)}
+    .btn-whats{background:linear-gradient(135deg,#22c55e,#16a34a);color:white;box-shadow:0 18px 45px rgba(22,163,74,.25)}
+    .section{padding:92px 0}
+    .section-title{max-width:760px;margin:0 auto 46px;text-align:center}
+    .section-title h2{font-family:Sora,Inter,sans-serif;font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.045em;margin-bottom:16px}
+    .section-title p{color:var(--slate);font-size:18px;line-height:1.75}
+    .grad-text{background:linear-gradient(135deg,var(--blue),#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* Header */
+    .header{
+      position:sticky;top:0;z-index:50;background:rgba(255,255,255,.76);
+      backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.72)
+    }
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.03em}
+    .brand svg{width:42px;height:42px;filter:drop-shadow(0 12px 24px rgba(37,99,235,.18))}
+    .brand-text{display:flex;flex-direction:column;line-height:1}
+    .brand-text strong{font-family:Sora,Inter,sans-serif;font-size:20px}
+    .brand-text span{font-size:12px;color:var(--blue);font-weight:700;margin-top:5px;letter-spacing:.02em}
+    .menu{display:flex;align-items:center;gap:24px;color:#334155;font-weight:700;font-size:14px}
+    .menu a{transition:.2s}.menu a:hover{color:var(--blue)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .hamb{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:white;align-items:center;justify-content:center;cursor:pointer}
+    .hamb span,.hamb:before,.hamb:after{content:"";display:block;width:18px;height:2px;background:var(--navy);border-radius:99px}.hamb{gap:4px;flex-direction:column}
+
+    /* Hero */
+    .hero{padding:74px 0 84px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
+    .hero h1{font-family:Sora,Inter,sans-serif;font-size:clamp(42px,6vw,74px);line-height:.98;letter-spacing:-.065em;margin:22px 0 22px}
+    .hero p{font-size:19px;line-height:1.8;color:#475569;max-width:640px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 28px}
+    .trust-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+    .trust-card{background:rgba(255,255,255,.78);border:1px solid rgba(226,232,240,.86);border-radius:18px;padding:14px 16px;box-shadow:0 14px 35px rgba(15,23,42,.06);min-width:142px}
+    .trust-card strong{font-size:23px;font-weight:900;display:block;letter-spacing:-.04em}.trust-card span{font-size:13px;color:var(--slate);font-weight:700}
+    .hero-visual{position:relative;min-height:580px}
+    .visual-bg{position:absolute;inset:22px 0 0 32px;background:linear-gradient(145deg,#0f172a,#172554);border-radius:42px;box-shadow:var(--shadow);overflow:hidden}
+    .visual-bg:before{content:"";position:absolute;inset:-120px;background:radial-gradient(circle at 30% 20%,rgba(56,189,248,.34),transparent 25rem),radial-gradient(circle at 70% 70%,rgba(37,99,235,.45),transparent 28rem)}
+    .browser-card{position:absolute;left:0;right:26px;top:0;background:white;border-radius:28px;box-shadow:0 34px 90px rgba(15,23,42,.28);overflow:hidden;border:1px solid rgba(255,255,255,.6)}
+    .browser-top{height:54px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #e5e7eb}
+    .window-dots{display:flex;gap:8px}.window-dots i{width:11px;height:11px;border-radius:50%;background:#cbd5e1}.window-dots i:nth-child(1){background:#fb7185}.window-dots i:nth-child(2){background:#facc15}.window-dots i:nth-child(3){background:#22c55e}
+    .browser-url{width:46%;height:16px;background:#e2e8f0;border-radius:999px}.browser-body{padding:26px;background:linear-gradient(180deg,#fff,#f8fafc)}
+    .site-preview{height:360px;border-radius:22px;overflow:hidden;position:relative;background:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80') center/cover}
+    .site-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,23,42,.86),rgba(15,23,42,.18) 70%)}
+    .preview-content{position:absolute;inset:auto 22px 24px 22px;z-index:2;color:white}.preview-content h3{font-family:Sora,Inter,sans-serif;font-size:30px;letter-spacing:-.04em;max-width:360px}.preview-content p{color:#cbd5e1;font-size:14px;line-height:1.5;margin-top:10px;max-width:340px}.mini-btn{display:inline-flex;margin-top:16px;background:var(--blue);padding:11px 14px;border-radius:12px;font-size:13px;font-weight:800}
+    .floating-card{position:absolute;background:white;border:1px solid rgba(226,232,240,.9);border-radius:22px;box-shadow:0 24px 62px rgba(15,23,42,.18);padding:18px;z-index:3}
+    .floating-card.result{right:0;bottom:52px;width:250px}.floating-card.lead{left:-8px;bottom:4px;width:230px}.floating-card .icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;margin-bottom:12px}.floating-card strong{display:block;font-size:15px}.floating-card span{display:block;color:var(--slate);font-size:13px;margin-top:5px;line-height:1.45}.progress{height:9px;background:#e2e8f0;border-radius:999px;margin-top:14px;overflow:hidden}.progress i{display:block;width:82%;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px}
+
+    .logos{padding:24px 0 0}.logos-inner{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:24px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#64748b;font-weight:800}.logos-inner span{display:flex;align-items:center;gap:8px}.logos-inner b{color:var(--blue)}
+
+    /* Cards */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .card{background:rgba(255,255,255,.86);border:1px solid rgba(226,232,240,.88);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-soft);transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-6px);box-shadow:0 28px 70px rgba(15,23,42,.12)}
+    .card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:.9}.card-icon{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(56,189,248,.16));display:grid;place-items:center;color:var(--blue);margin-bottom:20px}.card h3{font-family:Sora,Inter,sans-serif;font-size:22px;letter-spacing:-.035em;margin-bottom:12px}.card p{color:var(--slate);line-height:1.7}.card ul{list-style:none;margin-top:20px;display:grid;gap:10px;color:#475569;font-weight:650}.card li{display:flex;gap:10px;align-items:flex-start}.check{color:var(--green);font-weight:900;flex:0 0 auto}
+
+    .dark-panel{background:linear-gradient(145deg,#0f172a,#172554);border-radius:40px;padding:42px;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}.dark-panel:before{content:"";position:absolute;inset:-110px;background:radial-gradient(circle at 18% 10%,rgba(56,189,248,.24),transparent 24rem),radial-gradient(circle at 85% 70%,rgba(37,99,235,.25),transparent 28rem)}.dark-panel>*{position:relative;z-index:2}.dark-panel p{color:#cbd5e1}
+
+    /* Portfolio */
+    .portfolio-card{padding:14px;border-radius:28px;background:white;border:1px solid var(--line);box-shadow:var(--shadow-soft);overflow:hidden}.portfolio-img{height:240px;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden}.portfolio-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(15,23,42,.78))}.portfolio-tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:8px 11px;border-radius:999px;font-size:12px;font-weight:900;color:var(--blue);z-index:2}.portfolio-info{padding:18px 6px 6px}.portfolio-info h3{font-family:Sora,Inter,sans-serif;font-size:20px;letter-spacing:-.035em}.portfolio-info p{color:var(--slate);line-height:1.6;margin-top:8px}
+
+    /* Pricing */
+    .pricing{align-items:stretch}.price-card{padding:30px;border-radius:30px;background:white;border:1px solid var(--line);box-shadow:var(--shadow-soft);position:relative}.price-card.featured{background:linear-gradient(145deg,#0f172a,#172554);color:white;border-color:rgba(255,255,255,.12);transform:scale(1.02)}.price-card .badge{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(37,99,235,.12);color:var(--blue);font-weight:900;font-size:12px;margin-bottom:18px}.price-card.featured .badge{background:rgba(56,189,248,.16);color:#7dd3fc}.price-card h3{font-family:Sora,Inter,sans-serif;font-size:25px;letter-spacing:-.04em}.price{margin:20px 0 6px;display:flex;align-items:flex-end;gap:8px}.price small{color:var(--slate);font-weight:700;margin-bottom:7px}.price strong{font-size:42px;letter-spacing:-.06em}.price-card.featured .price small,.price-card.featured p,.price-card.featured li{color:#cbd5e1}.price-card p{color:var(--slate);line-height:1.6;margin-bottom:22px}.price-card ul{list-style:none;display:grid;gap:12px;margin:22px 0 26px}.price-card li{display:flex;gap:10px;color:#475569;font-weight:650}.price-card.featured li{color:#e2e8f0}
+
+    /* Calculator */
+    .calc-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}.calc-box{background:white;border:1px solid var(--line);border-radius:34px;padding:30px;box-shadow:var(--shadow-soft)}.field{display:grid;gap:8px;margin-bottom:16px}.field label{font-weight:800;font-size:14px;color:#334155}.field input,.field select,.field textarea{width:100%;border:1px solid #dbe3ef;border-radius:16px;min-height:52px;padding:0 15px;font:inherit;outline:none;background:#f8fafc;transition:.2s}.field textarea{padding-top:15px;min-height:104px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(37,99,235,.55);background:white;box-shadow:0 0 0 4px rgba(37,99,235,.08)}.quote-result{background:linear-gradient(145deg,#eff6ff,#fff);border:1px solid rgba(37,99,235,.16);border-radius:28px;padding:26px}.quote-result h3{font-family:Sora,Inter,sans-serif;font-size:25px;letter-spacing:-.04em}.quote-price{font-size:48px;font-weight:900;letter-spacing:-.07em;margin:18px 0;color:var(--blue)}.quote-result p{color:var(--slate);line-height:1.7}.quote-list{display:grid;gap:12px;margin:22px 0;list-style:none;color:#475569;font-weight:700}
+
+    /* Timeline */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{background:white;border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow-soft)}.step-num{width:42px;height:42px;border-radius:14px;background:#eff6ff;color:var(--blue);display:grid;place-items:center;font-weight:900;margin-bottom:18px}.step h3{font-family:Sora,Inter,sans-serif;font-size:18px;margin-bottom:8px}.step p{color:var(--slate);line-height:1.65;font-size:15px}
+
+    /* FAQ */
+    .faq{max-width:900px;margin:0 auto;display:grid;gap:12px}.faq-item{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,.05)}.faq-q{width:100%;background:white;border:0;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;font:inherit;font-weight:900;color:var(--navy);cursor:pointer}.faq-q span:last-child{font-size:22px;color:var(--blue)}.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}.faq-a p{padding:0 24px 22px;color:var(--slate);line-height:1.7}.faq-item.active .faq-a{max-height:180px}
+
+    .cta{padding:90px 0}.cta-box{background:linear-gradient(145deg,#0f172a,#1e3a8a);border-radius:42px;padding:54px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}.cta-box:before{content:"";position:absolute;inset:-120px;background:radial-gradient(circle at 20% 25%,rgba(56,189,248,.28),transparent 28rem),radial-gradient(circle at 80% 90%,rgba(37,99,235,.35),transparent 28rem)}.cta-box>*{position:relative;z-index:2}.cta h2{font-family:Sora,Inter,sans-serif;font-size:clamp(34px,4vw,54px);line-height:1.04;letter-spacing:-.055em}.cta p{color:#cbd5e1;line-height:1.75;font-size:18px;margin-top:14px;max-width:680px}
+
+    .footer{padding:42px 0;border-top:1px solid var(--line);background:white}.footer-inner{display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap;color:#64748b}.footer strong{color:var(--navy)}
+    .whats-float{position:fixed;right:22px;bottom:22px;z-index:60;width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;color:white;box-shadow:0 18px 46px rgba(22,163,74,.38);transition:.25s}.whats-float:hover{transform:translateY(-4px) scale(1.03)}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+
+    @media (max-width:980px){
+      .menu{position:fixed;left:20px;right:20px;top:92px;background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow-soft);display:none;flex-direction:column;align-items:flex-start}.menu.open{display:flex}.hamb{display:flex}.nav-actions .btn{display:none}.hero-grid,.calc-wrap,.cta-box{grid-template-columns:1fr}.hero-visual{min-height:520px}.grid-3,.grid-2,.steps{grid-template-columns:1fr 1fr}.price-card.featured{transform:none}
+    }
+    @media (max-width:640px){
+      .container{width:min(100% - 28px,1180px)}.section{padding:70px 0}.nav{height:72px}.brand-text span{display:none}.hero{padding-top:46px}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.hero-visual{min-height:500px}.visual-bg{inset:34px 0 0 10px;border-radius:32px}.browser-card{right:0}.site-preview{height:310px}.floating-card.result{right:10px;bottom:36px;width:220px}.floating-card.lead{left:4px;bottom:-6px;width:210px}.grid-3,.grid-2,.steps{grid-template-columns:1fr}.section-title{text-align:left}.cta-box{padding:32px;border-radius:30px}.logos-inner{justify-content:flex-start}.whats-float{width:58px;height:58px;border-radius:18px;right:16px;bottom:16px}.price strong{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="DWeb Studio">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="52" height="52" rx="17" fill="#0F172A"/>
+          <path d="M11 22.5C11 14.492 17.492 8 25.5 8H38C49.046 8 58 16.954 58 28V36C58 47.046 49.046 56 38 56H14C12.343 56 11 54.657 11 53V22.5Z" fill="url(#g)"/>
+          <path d="M25 22H36C42.075 22 47 26.925 47 33C47 39.075 42.075 44 36 44H25V22Z" fill="white"/>
+          <path d="M16 9H39C46.5 9 52.5 13.2 55.5 20H16V9Z" fill="#0F172A"/>
+          <circle cx="21" cy="15" r="2.2" fill="#F8FAFC"/><circle cx="29" cy="15" r="2.2" fill="#F8FAFC"/><circle cx="37" cy="15" r="2.2" fill="#F8FAFC"/>
+          <path d="M25.8 40.5L38.8 56.5L31.7 55.2L29.1 62L25.1 60.5L27.7 53.9L22.1 58L25.8 40.5Z" fill="#0F172A" stroke="white" stroke-width="2"/>
+          <defs><linearGradient id="g" x1="11" y1="9" x2="58" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset=".45" stop-color="#2563EB"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+        </svg>
+        <span class="brand-text"><strong>DWeb Studio</strong><span>Sites profissionais</span></span>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Modelos</a>
+        <a href="#planos">Planos</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary js-whats" href="#">Chamar no WhatsApp</a>
+        <button class="hamb" id="hamb" aria-label="Abrir menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="pill"><span class="dot"></span> Sites rápidos, modernos e prontos para vender</span>
+          <h1>Sua empresa com um site <span class="grad-text">profissional</span> que chama cliente.</h1>
+          <p>Criamos páginas bonitas, responsivas e estratégicas para pequenos negócios passarem mais confiança, apresentarem serviços e receberem pedidos direto pelo WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-whats js-whats" href="#">Quero meu site agora</a>
+            <a class="btn btn-ghost" href="#portfolio">Ver modelos</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-card"><strong>100%</strong><span>adaptado ao celular</span></div>
+            <div class="trust-card"><strong>24h</strong><span>online por dia</span></div>
+            <div class="trust-card"><strong>SEO</strong><span>base para Google</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-bg"></div>
+          <div class="browser-card">
+            <div class="browser-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="browser-url"></div></div>
+            <div class="browser-body">
+              <div class="site-preview">
+                <div class="preview-content">
+                  <h3>Presença digital com aparência de empresa grande.</h3>
+                  <p>Design premium, textos estratégicos, botões de contato e layout feito para converter visitantes em clientes.</p>
+                  <span class="mini-btn">Solicitar proposta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card result">
+            <div class="icon">↗</div>
+            <strong>Mais confiança antes do contato</strong>
+            <span>O cliente entende seu serviço e chama sabendo o que quer.</span>
+            <div class="progress"><i></i></div>
+          </div>
+          <div class="floating-card lead">
+            <div class="icon">💬</div>
+            <strong>Botão direto no WhatsApp</strong>
+            <span>Visitante clica e já conversa com você.</span>
+          </div>
+        </div>
+      </div>
+      <div class="container logos reveal">
+        <div class="logos-inner">
+          <span><b>✓</b> Barbearias</span><span><b>✓</b> Salões</span><span><b>✓</b> Lancherias</span><span><b>✓</b> Clínicas</span><span><b>✓</b> Prestadores</span><span><b>✓</b> Lojas locais</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>O que fazemos para seu negócio parecer <span class="grad-text">mais profissional</span></h2>
+          <p>Não é só uma página bonita. Cada parte do site é pensada para explicar, gerar confiança e levar o cliente até o WhatsApp.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-icon">▣</div>
+            <h3>Site institucional</h3>
+            <p>Uma página completa apresentando sua empresa, serviços, fotos, localização e formas de contato.</p>
+            <ul><li><span class="check">✓</span> Visual profissional</li><li><span class="check">✓</span> Textos organizados</li><li><span class="check">✓</span> Botões de contato</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>Landing page de vendas</h3>
+            <p>Página focada em oferta, promoção, lançamento, campanha ou serviço específico para converter melhor.</p>
+            <ul><li><span class="check">✓</span> Chamada forte</li><li><span class="check">✓</span> Benefícios claros</li><li><span class="check">✓</span> CTA estratégico</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon">☑</div>
+            <h3>Configuração completa</h3>
+            <p>Te ajudamos com domínio, publicação no GitHub Pages e ajustes para o site ficar online com aparência profissional.</p>
+            <ul><li><span class="check">✓</span> Domínio personalizado</li><li><span class="check">✓</span> Hospedagem simples</li><li><span class="check">✓</span> Suporte inicial</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="dark-panel reveal">
+          <span class="pill"><span class="dot"></span> Por que ter um site?</span>
+          <h2 style="font-family:Sora,Inter,sans-serif;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.05em;margin:22px 0 16px">Seu cliente pesquisa antes de comprar.</h2>
+          <p style="font-size:17px;line-height:1.8">Quando ele encontra uma página bonita, com serviços claros, fotos, localização e botão de WhatsApp, a sua empresa passa mais segurança e deixa de parecer improvisada.</p>
+          <div style="display:grid;gap:14px;margin-top:28px">
+            <span>✅ Melhora a primeira impressão</span>
+            <span>✅ Centraliza suas informações em um link só</span>
+            <span>✅ Ajuda o cliente a entender seu serviço</span>
+            <span>✅ Facilita orçamento pelo WhatsApp</span>
+          </div>
+        </div>
+        <div class="card reveal" style="padding:0;overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Painel com dados em notebook representando crescimento digital" style="height:310px;width:100%;object-fit:cover" />
+          <div style="padding:28px">
+            <h3>Site feito para vender melhor</h3>
+            <p>Organizamos as informações que o cliente precisa ver antes de fechar: o que você faz, por que escolher sua empresa, como funciona, provas de confiança e contato rápido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Modelos que fazem o cliente pensar: <span class="grad-text">“quero um assim”</span></h2>
+          <p>Layouts demonstrativos para diferentes tipos de negócio. O visual final é adaptado à marca, cores, fotos e objetivos de cada cliente.</p>
+        </div>
+        <div class="grid-3">
+          <article class="portfolio-card reveal">
+            <div class="portfolio-img" style="background-image:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80')"><span class="portfolio-tag">Barbearia</span></div>
+            <div class="portfolio-info"><h3>Agenda e serviços</h3><p>Visual masculino, botão de agendamento, mapa, galeria e lista de cortes/serviços.</p></div>
+          </article>
+          <article class="portfolio-card reveal">
+            <div class="portfolio-img" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80')"><span class="portfolio-tag">Lancheria</span></div>
+            <div class="portfolio-info"><h3>Cardápio e pedidos</h3><p>Página com destaques do cardápio, promoções, localização e pedido direto no WhatsApp.</p></div>
+          </article>
+          <article class="portfolio-card reveal">
+            <div class="portfolio-img" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80')"><span class="portfolio-tag">Clínica</span></div>
+            <div class="portfolio-info"><h3>Confiança e contato</h3><p>Design limpo, apresentação de especialidades, equipe, endereço e botão para marcar horário.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-title reveal">
+          <h2>Investimento acessível para começar</h2>
+          <p>Os valores abaixo são iniciais. Cada projeto pode variar conforme páginas, funções e nível de personalização. Para fechar o valor certinho, chame no WhatsApp.</p>
+        </div>
+        <div class="grid-3 pricing">
+          <article class="price-card reveal">
+            <span class="badge">Começo rápido</span>
+            <h3>Essencial</h3>
+            <div class="price"><small>a partir de</small><strong>R$90</strong></div>
+            <p>Para quem precisa começar com uma presença online simples, bonita e direta.</p>
+            <ul><li><span class="check">✓</span> Site one page</li><li><span class="check">✓</span> Botão WhatsApp</li><li><span class="check">✓</span> Serviços e localização</li><li><span class="check">✓</span> Responsivo no celular</li></ul>
+            <a class="btn btn-ghost js-whats" data-plan="Essencial" href="#" style="width:100%">Consultar no WhatsApp</a>
+          </article>
+          <article class="price-card featured reveal">
+            <span class="badge">Mais escolhido</span>
+            <h3>Profissional</h3>
+            <div class="price"><small>a partir de</small><strong>R$150</strong></div>
+            <p>Ideal para negócios que querem um site mais completo, bonito e com aparência profissional.</p>
+            <ul><li><span class="check">✓</span> Tudo do Essencial</li><li><span class="check">✓</span> Seções estratégicas</li><li><span class="check">✓</span> Galeria/portfólio</li><li><span class="check">✓</span> FAQ para quebrar objeções</li><li><span class="check">✓</span> Ajuda com domínio</li></ul>
+            <a class="btn btn-primary js-whats" data-plan="Profissional" href="#" style="width:100%">Consultar no WhatsApp</a>
+          </article>
+          <article class="price-card reveal">
+            <span class="badge">Mais completo</span>
+            <h3>Premium</h3>
+            <div class="price"><small>a partir de</small><strong>R$239,90</strong></div>
+            <p>Para quem quer algo mais robusto, com mais páginas, integrações e identidade mais trabalhada.</p>
+            <ul><li><span class="check">✓</span> Até 5 páginas</li><li><span class="check">✓</span> Design personalizado</li><li><span class="check">✓</span> SEO inicial</li><li><span class="check">✓</span> Integrações básicas</li><li><span class="check">✓</span> Suporte de ajustes</li></ul>
+            <a class="btn btn-ghost js-whats" data-plan="Premium" href="#" style="width:100%">Consultar no WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="orcamento">
+      <div class="container calc-wrap">
+        <div class="reveal">
+          <div class="section-title" style="text-align:left;margin:0 0 24px">
+            <h2>Simule seu orçamento e chame no WhatsApp</h2>
+            <p>Preencha as informações principais e envie tudo pronto para começarmos a proposta.</p>
+          </div>
+          <div class="quote-result" id="quoteResult">
+            <h3>Estimativa inicial</h3>
+            <div class="quote-price" id="quotePrice">R$239,90</div>
+            <p>Valor base estimado. O orçamento final depende do conteúdo, número de páginas e personalização.</p>
+            <ul class="quote-list">
+              <li><span class="check">✓</span> Layout responsivo</li>
+              <li><span class="check">✓</span> Botão direto para WhatsApp</li>
+              <li><span class="check">✓</span> Publicação online</li>
+            </ul>
+            <a class="btn btn-whats" id="sendQuote" href="#" style="width:100%">Enviar orçamento no WhatsApp</a>
+          </div>
+        </div>
+        <form class="calc-box reveal" id="quoteForm">
+          <div class="field"><label for="name">Seu nome</label><input id="name" name="name" placeholder="Ex: João" /></div>
+          <div class="field"><label for="business">Nome da empresa</label><input id="business" name="business" placeholder="Ex: Barbearia do João" /></div>
+          <div class="field"><label for="type">Tipo de site</label><select id="type" name="type"><option value="239.90">Site profissional one page</option><option value="90">Site simples/essencial</option><option value="399">Site com até 5 páginas</option><option value="599">Landing page premium de vendas</option></select></div>
+          <div class="field"><label for="segment">Segmento</label><select id="segment" name="segment"><option>Barbearia / salão</option><option>Restaurante / lancheria</option><option>Clínica / estética</option><option>Loja / comércio</option><option>Prestador de serviço</option><option>Igreja / evento / turma</option><option>Outro</option></select></div>
+          <div class="field"><label for="notes">O que você precisa?</label><textarea id="notes" name="notes" placeholder="Conte um pouco: serviços, fotos, domínio, prazo, ideia de visual..."></textarea></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title reveal"><h2>Como funciona do primeiro contato até o site no ar</h2><p>Um processo simples para sair da ideia e chegar em uma página pronta para divulgar.</p></div>
+        <div class="steps">
+          <div class="step reveal"><div class="step-num">1</div><h3>Briefing</h3><p>Entendemos seu negócio, objetivo, fotos, cores e principais informações.</p></div>
+          <div class="step reveal"><div class="step-num">2</div><h3>Criação</h3><p>Montamos o visual, textos e estrutura com foco em clareza e conversão.</p></div>
+          <div class="step reveal"><div class="step-num">3</div><h3>Ajustes</h3><p>Você revisa e solicita alterações para deixar alinhado com sua marca.</p></div>
+          <div class="step reveal"><div class="step-num">4</div><h3>Publicação</h3><p>Colocamos o site online e configuramos o botão de WhatsApp e domínio.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas">
+      <div class="container">
+        <div class="section-title reveal"><h2>Dúvidas frequentes</h2><p>Respostas rápidas para quem está pensando em fechar o site.</p></div>
+        <div class="faq reveal">
+          <div class="faq-item active"><button class="faq-q" type="button"><span>Preciso ter domínio?</span><span>+</span></button><div class="faq-a"><p>Não precisa ter no início. Podemos publicar em um link provisório e depois configurar um domínio profissional, como suaempresa.com.br, quando você decidir.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button"><span>O site funciona no celular?</span><span>+</span></button><div class="faq-a"><p>Sim. O layout é responsivo, ou seja, se adapta para celular, tablet e computador. Isso é essencial porque muitos clientes acessam pelo WhatsApp e Instagram.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button"><span>Consigo alterar informações depois?</span><span>+</span></button><div class="faq-a"><p>Sim. Podemos combinar ajustes avulsos ou uma manutenção mensal simples para trocar fotos, textos, promoções e informações.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button"><span>O pagamento do domínio está incluso?</span><span>+</span></button><div class="faq-a"><p>Normalmente o domínio é pago à parte pelo cliente, direto na plataforma de registro. A configuração pode ser incluída no pacote, conforme combinado.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <div class="container cta-box reveal">
+        <div>
+          <h2>Quer transformar sua empresa em um link profissional?</h2>
+          <p>Chame agora no WhatsApp, envie o nome do seu negócio e receba uma ideia de site para começar.</p>
+        </div>
+        <a class="btn btn-whats js-whats" href="#">Falar com a DWeb Studio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:36px;height:36px">
+          <rect x="6" y="6" width="52" height="52" rx="17" fill="#0F172A"/><path d="M11 22.5C11 14.492 17.492 8 25.5 8H38C49.046 8 58 16.954 58 28V36C58 47.046 49.046 56 38 56H14C12.343 56 11 54.657 11 53V22.5Z" fill="#2563EB"/><path d="M25 22H36C42.075 22 47 26.925 47 33C47 39.075 42.075 44 36 44H25V22Z" fill="white"/><path d="M16 9H39C46.5 9 52.5 13.2 55.5 20H16V9Z" fill="#0F172A"/><circle cx="21" cy="15" r="2.2" fill="#F8FAFC"/><circle cx="29" cy="15" r="2.2" fill="#F8FAFC"/><circle cx="37" cy="15" r="2.2" fill="#F8FAFC"/><path d="M25.8 40.5L38.8 56.5L31.7 55.2L29.1 62L25.1 60.5L27.7 53.9L22.1 58L25.8 40.5Z" fill="#0F172A" stroke="white" stroke-width="2"/>
+        </svg>
+        <span><strong>DWeb Studio</strong></span>
+      </div>
+      <span>© <span id="year"></span> DWeb Studio. Criação de Sites Profissionais.</span>
+      <span>WhatsApp: (51) 9155-3919</span>
+    </div>
+  </footer>
+
+  <a class="whats-float js-whats" href="#" aria-label="Chamar no WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2c-7.04 0-12.76 5.72-12.76 12.76 0 2.25.6 4.45 1.73 6.38L3.2 28.8l6.62-1.74a12.7 12.7 0 0 0 6.2 1.58c7.04 0 12.76-5.72 12.76-12.76S23.06 3.2 16.02 3.2Zm0 23.28c-2 0-3.96-.54-5.66-1.56l-.4-.24-3.93 1.03 1.05-3.83-.26-.41a10.52 10.52 0 1 1 9.2 5.01Zm5.77-7.86c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1 1.24-.19.22-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.88-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+  </a>
+
+  <script>
+    const WHATSAPP_NUMBER = '555191553919';
+    const defaultMessage = 'Olá! Vim pelo site da DWeb Studio e quero criar um site profissional para minha empresa.';
+    const makeWhatsUrl = (message = defaultMessage) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    document.querySelectorAll('.js-whats').forEach(link => {
+      const plan = link.dataset.plan;
+      const msg = plan ? `Olá! Vim pelo site da DWeb Studio e quero consultar o valor do plano ${plan}. Pode me passar mais detalhes e ver qual opção combina melhor com meu negócio?` : defaultMessage;
+      link.href = makeWhatsUrl(msg);
+      link.target = '_blank';
+      link.rel = 'noopener';
+    });
+
+    const hamb = document.getElementById('hamb');
+    const menu = document.getElementById('menu');
+    hamb?.addEventListener('click', () => menu.classList.toggle('open'));
+    menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, {threshold: .13});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('active'));
+    });
+
+    const type = document.getElementById('type');
+    const quotePrice = document.getElementById('quotePrice');
+    const sendQuote = document.getElementById('sendQuote');
+    const fields = ['name','business','segment','notes'].map(id => document.getElementById(id));
+
+    function money(v){
+      const n = Number(v);
+      return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2});
+    }
+    function updateQuote(){
+      quotePrice.textContent = money(type.value);
+      const name = document.getElementById('name').value || 'Não informado';
+      const business = document.getElementById('business').value || 'Não informado';
+      const selectedType = type.options[type.selectedIndex].text;
+      const segment = document.getElementById('segment').value;
+      const notes = document.getElementById('notes').value || 'Ainda vou explicar melhor.';
+      const msg = `Olá! Vim pelo site da DWeb Studio e quero um orçamento.\n\nNome: ${name}\nEmpresa: ${business}\nTipo de site: ${selectedType}\nSegmento: ${segment}\nEstimativa vista no site: ${money(type.value)}\nDetalhes: ${notes}`;
+      sendQuote.href = makeWhatsUrl(msg);
+      sendQuote.target = '_blank';
+      sendQuote.rel = 'noopener';
+    }
+    type.addEventListener('change', updateQuote);
+    fields.forEach(f => f.addEventListener('input', updateQuote));
+    updateQuote();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
